@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Tahasin Tanvir Himu | Cyber Security Student & Full Stack Web Developer</title>
+    <meta name="description" content="Professional Cyber Security Student, Full Stack Web Developer, UI/UX Designer and SEO Specialist from Bangladesh.">
+    <meta name="keywords" content="Cyber Security, Portfolio, Web Developer, HTML, CSS, JavaScript, Python, React, Node.js, GitHub, Bangladesh, SEO, UI Design">
+    
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:title" content="Md Tahasin Tanvir Himu | Cyber Security & Web Portfolio">
+    <meta property="og:description" content="Building Secure Digital Experiences with modern web technologies and cybersecurity fundamentals.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/Dark-Nex">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#050816',
+                        primary: '#00D4FF',
+                        secondary: '#7C3AED',
+                        accent: '#38BDF8',
+                        cardBg: 'rgba(255, 255, 255, 0.03)',
+                        cardBorder: 'rgba(255, 255, 255, 0.08)'
+                    },
+                    fontFamily: {
+                        space: ['Space Grotesk', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Typed.js -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050816;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050816;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00D4FF;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-white antialiased selection:bg-primary selection:text-darkBg">
+
+    <!-- Loading Screen -->
+    <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-darkBg transition-opacity duration-700">
+        <div class="relative flex items-center justify-center">
+            <div class="absolute w-24 h-24 rounded-full border-2 border-primary border-t-transparent animate-spin"></div>
+            <span class="font-space text-2xl font-bold text-primary">TH</span>
+        </div>
+        <p class="mt-6 font-mono text-sm tracking-widest text-gray-400 animate-pulse">INITIALIZING PORTFOLIO...</p>
+    </div>
+
+    <!-- Sticky Glass Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-4 px-6 md:px-12 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-primary font-space font-bold text-lg group-hover:scale-105 transition-transform">
+                TH
+            </div>
+            <span class="font-space font-bold text-lg tracking-wider hidden sm:inline">TAHASIN <span class="text-primary">TANVIR</span></span>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-8 glass-card px-6 py-2 rounded-full">
+            <a href="#about" class="text-sm text-gray-300 hover:text-primary transition-colors">About</a>
+            <a href="#skills" class="text-sm text-gray-300 hover:text-primary transition-colors">Skills</a>
+            <a href="#services" class="text-sm text-gray-300 hover:text-primary transition-colors">Services</a>
+            <a href="#projects" class="text-sm text-gray-300 hover:text-primary transition-colors">Projects</a>
+            <a href="#certifications" class="text-sm text-gray-300 hover:text-primary transition-colors">Certificates</a>
+            <a href="#contact" class="text-sm text-gray-300 hover:text-primary transition-colors">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="#contact" class="hidden sm:inline-flex px-5 py-2 rounded-xl bg-gradient-to-r from-primary to-secondary text-darkBg font-space font-bold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-primary/25">
+                Hire Me
+            </a>
+            <button id="menu-btn" class="md:hidden p-2 rounded-lg glass-card text-gray-300 hover:text-white">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Modal -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-darkBg/95 backdrop-blur-xl flex flex-col items-center justify-center gap-6 text-xl hidden">
+        <button id="close-menu" class="absolute top-6 right-6 p-2 text-gray-400 hover:text-white">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#about" class="mobile-link text-gray-300 hover:text-primary">About</a>
+        <a href="#skills" class="mobile-link text-gray-300 hover:text-primary">Skills</a>
+        <a href="#services" class="mobile-link text-gray-300 hover:text-primary">Services</a>
+        <a href="#projects" class="mobile-link text-gray-300 hover:text-primary">Projects</a>
+        <a href="#certifications" class="mobile-link text-gray-300 hover:text-primary">Certificates</a>
+        <a href="#contact" class="mobile-link text-gray-300 hover:text-primary">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-6 md:px-12 overflow-hidden">
+        <!-- Background Glows -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs font-mono text-primary">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span> Available for Opportunities
+                </div>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
+                    Building <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary text-glow">Secure</span> Digital Experiences
+                </h1>
+                <p class="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 font-inter">
+                    Cyber Security Student, Web Developer and UI Designer focused on building secure, responsive and modern digital solutions.
+                </p>
+                <div class="h-8 font-mono text-primary text-lg font-semibold">
+                    <span id="typed-text"></span>
+                </div>
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#contact" class="px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-darkBg font-space font-bold hover:scale-105 transition-transform shadow-lg shadow-primary/25 flex items-center gap-2">
+                        Hire Me <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://github.com/Dark-Nex" target="_blank" class="px-8 py-4 rounded-xl glass-card font-space font-bold hover:bg-white/5 transition-all flex items-center gap-2">
+                        <i data-lucide="github" class="w-4 h-4"></i> View Projects
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative">
+                    <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-primary to-secondary blur-xl opacity-75 animate-pulse"></div>
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full glass-card p-2 border-2 border-primary/30 flex items-center justify-center overflow-hidden">
+                        <!-- Owner Photo Placeholder (Using Google Drive Direct/Alternative Representation or Initials fallback) -->                       
+                         <div class=" relative w-64 h-64 sm:w-80 sm:h-80 round-full">
+                             <img src="myphoto.jpg" class="w-full h-full rounded-full object-cover scale-110"/>                       
+                         </div>                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 md:px-12 relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold font-space">About <span class="text-primary">Me</span></h2>
+                <p class="text-gray-400 mt-2">Get to know my background, passion, and vision</p>
+            </div>
+            <div class="glass-card p-8 sm:p-12 rounded-3xl space-y-6 text-gray-300 font-inter text-lg leading-relaxed relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+                <p>
+                    I am a passionate Cyber Security student and full-stack web enthusiast dedicated to creating secure, scalable and user-friendly digital experiences. My journey combines software development, cybersecurity fundamentals, UI/UX design and SEO to deliver solutions that are both visually engaging and technically reliable.
+                </p>
+                <p>
+                    I enjoy solving real-world problems through clean code, continuous learning and practical projects. Every project is an opportunity to improve security, performance and user experience.
+                </p>
+                <p class="text-primary font-space font-medium">
+                    I believe technology should be innovative, accessible and trustworthy.
+                </p>
+                <div class="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-white/10 text-center">
+                    <div>
+                        <div class="text-3xl font-bold font-space text-primary">B.Tech</div>
+                        <div class="text-xs text-gray-400 mt-1">CSE Student</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold font-space text-primary">9+</div>
+                        <div class="text-xs text-gray-400 mt-1">Certifications</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold font-space text-primary">10+</div>
+                        <div class="text-xs text-gray-400 mt-1">GitHub Repos</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold font-space text-primary">100%</div>
+                        <div class="text-xs text-gray-400 mt-1">Dedication</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 md:px-12 bg-darkBg/50 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold font-space">Core <span class="text-primary">Skills</span></h2>
+                <p class="text-gray-400 mt-2">Technical proficiencies and stack expertise</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Skill Card Template -->
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">HTML</span>
+                        <span class="font-mono text-primary text-sm">90%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">CSS</span>
+                        <span class="font-mono text-primary text-sm">65%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 65%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">Python</span>
+                        <span class="font-mono text-primary text-sm">80%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">JavaScript</span>
+                        <span class="font-mono text-primary text-sm">80%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">React</span>
+                        <span class="font-mono text-primary text-sm">55%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 55%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">Node.js</span>
+                        <span class="font-mono text-primary text-sm">60%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 60%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">PHP</span>
+                        <span class="font-mono text-primary text-sm">45%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 45%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">MySQL</span>
+                        <span class="font-mono text-primary text-sm">65%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 65%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">Java</span>
+                        <span class="font-mono text-primary text-sm">85%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">GitHub</span>
+                        <span class="font-mono text-primary text-sm">90%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">Linux</span>
+                        <span class="font-mono text-primary text-sm">45%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 45%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">Cyber Security</span>
+                        <span class="font-mono text-primary text-sm">30%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 30%"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-4 hover:scale-[1.02] transition-transform sm:col-span-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-space font-bold text-lg">UI/UX Design</span>
+                        <span class="font-mono text-primary text-sm">80%</span>
+                    </div>
+                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 md:px-12 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold font-space">My <span class="text-primary">Services</span></h2>
+                <p class="text-gray-400 mt-2">What I can do for you and your business</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-3xl space-y-4 hover:border-primary/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <i data-lucide="code" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-space font-bold text-xl">Web Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Building fast, robust, and full-stack web solutions tailored to your specific requirements using modern tech stacks.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl space-y-4 hover:border-primary/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <i data-lucide="layout" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-space font-bold text-xl">Modern Responsive Websites</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Crafting responsive, mobile-first web pages that deliver exceptional user experience across all devices and screen sizes.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl space-y-4 hover:border-primary/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <i data-lucide="trending-up" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-space font-bold text-xl">SEO Optimization</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Enhancing online visibility, search engine rankings, and organic traffic performance through best practice optimization.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl space-y-4 hover:border-primary/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <i data-lucide="database" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-space font-bold text-xl">Data Entry</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Accurate, efficient, and well-organized data management services handled with extreme precision and confidentiality.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl space-y-4 hover:border-primary/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <i data-lucide="pen-tool" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-space font-bold text-xl">UI/UX Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Designing intuitive wireframes, stunning interfaces, and seamless user journeys that captivate your target audience.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl space-y-4 hover:border-primary/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-space font-bold text-xl">Cyber Security Learning & Awareness</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Sharing fundamental cybersecurity awareness, vulnerability assessments, and foundational secure coding practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Experience Timeline Section -->
+    <section class="py-24 px-6 md:px-12 bg-darkBg/50 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold font-space">Education & <span class="text-primary">Journey</span></h2>
+                <p class="text-gray-400 mt-2">Academic background and continuous learning path</p>
+            </div>
+            <div class="relative border-l border-white/10 pl-6 ml-4 space-y-12">
+                <div class="relative">
+                    <div class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-darkBg"></div>
+                    <div class="glass-card p-6 rounded-2xl space-y-2">
+                        <span class="text-xs font-mono text-primary">Current Student</span>
+                        <h3 class="font-space font-bold text-xl">Bachelor of Technology (B.Tech) in Computer Science and Engineering</h3>
+                        <p class="text-gray-400 text-sm">Assam down town University, India</p>
+                        <p class="text-gray-300 text-sm pt-2">Focusing on core computer science fundamentals, software engineering principles, algorithms, and cybersecurity disciplines.</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-secondary border-4 border-darkBg"></div>
+                    <div class="glass-card p-6 rounded-2xl space-y-2">
+                        <span class="text-xs font-mono text-secondary">Ongoing Skill Evolution</span>
+                        <h3 class="font-space font-bold text-xl">Full Stack Web Development & Cybersecurity Training</h3>
+                        <p class="text-gray-400 text-sm">Self-Taught & International Certification Programs</p>
+                        <p class="text-gray-300 text-sm pt-2">Building multiple personal projects, handling open-source learning, and acquiring internationally recognized certifications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Gallery Section -->
+    <section id="certifications" class="py-24 px-6 md:px-12 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold font-space">International <span class="text-primary">Certifications</span></h2>
+                <p class="text-gray-400 mt-2">Validated credentials from top global institutions</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Certificate 1 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-4 hover:border-primary/40 transition-all">
+                    <div>
+                        <span class="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">IBM</span>
+                        <h3 class="font-space font-bold text-lg mt-3">Introduction to Hardware and Operating Systems</h3>
+                    </div>
+                    <a href="https://drive.google.com/file/d/16BkIRHDl9KmCCRkzbLa6gvHTeQFA638p/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-sm text-primary hover:underline font-mono">
+                        View Certificate <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <!-- Certificate 2 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-4 hover:border-primary/40 transition-all">
+                    <div>
+                        <span class="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">Google</span>
+                        <h3 class="font-space font-bold text-lg mt-3">Foundations of Digital Marketing and E-commerce</h3>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1NAHmYo29LupfSVHbGjcHLAZhzA4Q43sv/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-sm text-primary hover:underline font-mono">
+                        View Certificate <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <!-- Certificate 3 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-4 hover:border-primary/40 transition-all">
+                    <div>
+                        <span class="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">University of Pennsylvania</span>
+                        <h3 class="font-space font-bold text-lg mt-3">Social Impact Strategy</h3>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1uRiMF5OY5AoxJOlaIwNtSsfUglr4l-qv/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-sm text-primary hover:underline font-mono">
+                        View Certificate <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <!-- Certificate 4 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-4 hover:border-primary/40 transition-all">
+                    <div>
+                        <span class="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">UC San Diego</span>
+                        <h3 class="font-space font-bold text-lg mt-3">Communicating with the Public</h3>
+                    </div>
+                    <a href="https://drive.google.com/file/d/18OBdthepwVLeb2DJWpz8wMQ913sirz9e/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-sm text-primary hover:underline font-mono">
+                        View Certificate <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <!-- Certificate 5 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-4 hover:border-primary/40 transition-all">
+                    <div>
+                        <span class="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">Shanghai Jiao Tong University</span>
+                        <h3 class="font-space font-bold text-lg mt-3">Training and Practicing in English Public Speaking</h3>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1OXosLMNvAN23jR6qE5Wwi70-plyYfY2h/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-sm text-primary hover:underline font-mono">
+                        View Certificate <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <!-- Certificate 6 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-4 hover:border-primary/40 transition-all">
+                    <div>
+                        <span class="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">Università Bocconi</span>
+                        <h3 class="font-space font-bold text-lg mt-3">International Leadership and Organizational Behavior</h3>
+                    </div>
+                    <a href="https://drive.google.com/file/d/19Kxb7bxIMemCbJhHBj0SuV-UjHfco_-_/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-sm text-primary hover:underline font-mono">
+                        View Certificate <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <!-- Certificate 7 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-4 hover:border-primary/40 transition-all">
+                    <div>
+                        <span class="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">ThingQbator</span>
+                        <h3 class="font-space font-bold text-lg mt-3">Vue.js Framework Training</h3>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1MAyMNOuN_KumgknmI0kk4QIk1-7SEY5S/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-sm text-primary hover:underline font-mono">
+                        View Certificate <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <!-- Certificate 8 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-4 hover:border-primary/40 transition-all">
+                    <div>
+                        <span class="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">ThingQbator</span>
+                        <h3 class="font-space font-bold text-lg mt-3">Blockchain and Internet of Things</h3>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1TdCCpI0k-fUwhzPOW8YRaFLFE-m7wlEb/view?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 text-sm text-primary hover:underline font-mono">
+                        View Certificate <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 md:px-12 bg-darkBg/50 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold font-space">Featured <span class="text-primary">Projects</span></h2>
+                <p class="text-gray-400 mt-2">Explore my repositories and open-source contributions</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card Example -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-6 hover:border-primary/50 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono px-3 py-1 rounded-full bg-primary/10 text-primary">GitHub Repo</span>
+                            <i data-lucide="folder-git-2" class="w-5 h-5 text-gray-400"></i>
+                        </div>
+                        <h3 class="font-space font-bold text-xl">Dark-Nex Portfolio & Repositories</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Collection of full stack solutions, scripts, security tools, and interactive frontend applications built with modern tools.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                        <span class="text-xs font-mono text-gray-400">Active Repository</span>
+                        <a href="https://github.com/Dark-Nex" target="_blank" class="px-4 py-2 rounded-xl bg-primary/10 text-primary text-sm font-space font-bold hover:bg-primary/20 transition-colors flex items-center gap-2">
+                            <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 md:px-12 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold font-space">Get in <span class="text-primary">Touch</span></h2>
+                <p class="text-gray-400 mt-2">Have a project in mind or want to collaborate? Send a message.</p>
+            </div>
+            <div class="glass-card p-8 sm:p-12 rounded-3xl relative">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-mono text-gray-300">Your Name</label>
+                            <input type="text" name="user_name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors text-sm" placeholder="John Doe">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-mono text-gray-300">Your Email</label>
+                            <input type="email" name="user_email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors text-sm" placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-mono text-gray-300">Subject</label>
+                        <input type="text" name="subject" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors text-sm" placeholder="Project Collaboration">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-mono text-gray-300">Message</label>
+                        <textarea name="message" rows="5" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors text-sm" placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-darkBg font-space font-bold hover:opacity-90 transition-opacity shadow-lg shadow-primary/25">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 md:px-12 border-t border-white/10 text-center space-y-6">
+        <div class="flex items-center justify-center gap-6">
+            <a href="https://github.com/Dark-Nex" target="_blank" class="p-3 rounded-full glass-card text-gray-300 hover:text-primary transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+            <a href="https://t.me/tahasin.tanvir130" target="_blank" class="p-3 rounded-full glass-card text-gray-300 hover:text-primary transition-colors"><i data-lucide="send" class="w-5 h-5"></i></a>
+            <a href="https://instagram.com/tanv_ir3909" target="_blank" class="p-3 rounded-full glass-card text-gray-300 hover:text-primary transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="https://facebook.com/profile.php?id=100035471765276" target="_blank" class="p-3 rounded-full glass-card text-gray-300 hover:text-primary transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            <a href="mailto:mdtahasintanvirh@gmail.com" class="p-3 rounded-full glass-card text-gray-300 hover:text-primary transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+        </div>
+        <p class="text-sm text-gray-400 font-inter">
+            Made with ❤️ by Md Tahasin Tanvir Himu
+        </p>
+    </footer>
+
+    <!-- Scripts Initialization -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Loader Removal
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 700);
+        });
+
+        // Typed.js Initialization
+        document.addEventListener("DOMContentLoaded", function() {
+            new Typed('#typed-text', {
+                strings: ['Cyber Security Student', 'Web Developer', 'UI Designer', 'SEO Specialist', 'Open Source Learner'],
+                typeSpeed: 50,
+                backSpeed: 30,
+                loop: true
+            });
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Navbar Scroll Glass Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('glass-card', 'backdrop-blur-md', 'border-b', 'border-white/10');
+            } else {
+                nav.classList.remove('glass-card', 'backdrop-blur-md', 'border-b', 'border-white/10');
+            }
+        });
+    </script>
+</body>
+</html>
